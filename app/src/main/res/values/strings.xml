@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Dentist App</string>
+    <string name="nav_today">Today</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_patients">Patients</string>
+    <string name="nav_billing_rx">Billing &amp; Rx</string>
+    <string name="clinic_banner_desc">Dental clinic reception lounge</string>
+    <string name="empty_illustration_desc">Dental checkup illustration</string>
+    <string name="clinic_profile_title">Clinic Master Data</string>
+    <string name="clinic_profile_subtitle">App name, banner background, clinic address, and Google Maps location</string>
+</resources>

@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "Patient": {
+      "title": "Patient",
+      "description": "Dental clinic patient profile and medical alerts",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinician Firebase UID" },
+        "fullName": { "type": "string", "description": "Patient full name" },
+        "phone": { "type": "string", "description": "Primary contact phone" },
+        "email": { "type": "string", "description": "Optional email address" },
+        "age": { "type": "integer", "description": "Patient age in years" },
+        "gender": { "type": "string", "enum": ["Female", "Male", "Other", "Prefer not to say"] },
+        "allergies": { "type": "string", "description": "Drug or material allergies" },
+        "medicalNotes": { "type": "string", "description": "Dental and medical history notes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "fullName", "phone", "email", "age", "gender", "allergies", "medicalNotes", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Dental visit from scheduling and check-in through chairside treatment",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinician Firebase UID" },
+        "patientId": { "type": "string", "description": "Referenced patient document ID" },
+        "patientName": { "type": "string", "description": "Denormalized patient name" },
+        "dateIso": { "type": "string", "description": "Appointment date YYYY-MM-DD" },
+        "timeSlot": { "type": "string", "description": "Display slot e.g. 10:00 AM" },
+        "durationMinutes": { "type": "integer", "description": "Visit duration in minutes" },
+        "treatmentType": { "type": "string", "description": "Dental procedure name" },
+        "toothNumbers": { "type": "string", "description": "Treated FDI tooth numbers" },
+        "clinicalNotes": { "type": "string", "description": "Chairside notes and findings" },
+        "status": { "type": "string", "enum": ["SCHEDULED", "CHECKED_IN", "IN_CHAIR", "COMPLETED", "CANCELLED"] },
+        "estimatedFee": { "type": "number", "description": "Estimated treatment fee" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "patientId", "patientName", "dateIso", "timeSlot", "durationMinutes", "treatmentType", "toothNumbers", "clinicalNotes", "status", "estimatedFee", "createdAt", "updatedAt"]
+    },
+    "Prescription": {
+      "title": "Prescription",
+      "description": "Digital dental prescription issued to a patient",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinician Firebase UID" },
+        "patientId": { "type": "string", "description": "Referenced patient document ID" },
+        "appointmentId": { "type": "string", "description": "Optional linked appointment ID" },
+        "rxCode": { "type": "string", "description": "Prescription identifier code" },
+        "diagnosis": { "type": "string", "description": "Clinical diagnosis" },
+        "medications": { "type": "array", "description": "Bounded list of prescribed medications" },
+        "doctorNotes": { "type": "string", "description": "Post-care instructions" },
+        "issuedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when issued" }
+      },
+      "required": ["userId", "patientId", "rxCode", "diagnosis", "medications", "doctorNotes", "issuedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Dental invoice and payment record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinician Firebase UID" },
+        "patientId": { "type": "string", "description": "Referenced patient document ID" },
+        "appointmentId": { "type": "string", "description": "Optional linked appointment ID" },
+        "invoiceNumber": { "type": "string", "description": "Invoice number" },
+        "treatmentDescription": { "type": "string", "description": "Billed procedure summary" },
+        "totalAmount": { "type": "number", "description": "Gross treatment fee" },
+        "discountAmount": { "type": "number", "description": "Discount applied" },
+        "paidAmount": { "type": "number", "description": "Amount paid so far" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "CARD", "UPI_TRANSFER", "INSURANCE"] },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PARTIAL", "PENDING"] },
+        "notes": { "type": "string", "description": "Optional receipt notes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "paidAt": { "type": "string", "format": "date-time", "description": "Server timestamp on latest payment" }
+      },
+      "required": ["userId", "patientId", "invoiceNumber", "treatmentDescription", "totalAmount", "discountAmount", "paidAmount", "paymentMethod", "paymentStatus", "notes", "createdAt", "paidAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Patients registered under a dental clinic account"
+    },
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Scheduled and active dental visits for a clinic account"
+    },
+    "/users/{userId}/prescriptions/{prescriptionId}": {
+      "schema": { "$ref": "#/entities/Prescription" },
+      "description": "Digital prescriptions issued by the clinic"
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Billing invoices and payment records for the clinic"
+    }
+  }
+}

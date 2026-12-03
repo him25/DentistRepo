@@ -1,0 +1,6 @@
+{
+  "name": "DentaFlow",
+  "description": "Dental clinic and appointment management app with Google Sign-In, Firestore real-time patient records, FDI tooth charting, prescriptions, billing, Google Calendar sync, and Drive/local backups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
